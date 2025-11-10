@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شكاويكم</title>
+    <style>
+        /* المتغيرات الأساسية */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --text-color: #2c3e50;
+            --background-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --border-color: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* التصميم العام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* الشريط العلوي */
+        .header {
+            background: var(--background-color);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+        }
+
+        .nav-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* قسم البطل */
+        .hero {
+            padding: 120px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        /* الأزرار */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: var(--background-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* البطاقات */
+        .features {
+            padding: 80px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* تنسيق الفورم */
+        .complaints {
+            padding: 80px 0;
+            background: var(--card-bg);
+        }
+
+        .complaint-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--background-color);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius);
+            background: var(--background-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+        }
+
+        /* حالات الفورم */
+        .form-success {
+            color: var(--secondary-color);
+            background: rgba(46, 204, 113, 0.1);
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--secondary-color);
+        }
+
+        .form-error {
+            color: var(--accent-color);
+            background: rgba(231, 76, 60, 0.1);
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--accent-color);
+        }
+
+        /* منتقي الألوان */
+        .color-picker {
+            position: fixed;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin: 10px 0;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-option:hover {
+            transform: scale(1.1);
+            border-color: var(--text-color);
+        }
+
+        /* الأنيميشن */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .color-picker {
+                position: static;
+                transform: none;
+                display: flex;
+                justify-content: center;
+                gap: 1rem;
+                margin: 2rem 0;
+            }
+            
+            .color-option {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الشريط العلوي -->
+    <header class="header">
+        <nav class="navbar container">
+            <div class="logo">لوغو</div>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#complaints">الشكاوي</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>مميزاتنا</h1>
+            <p>ثيم أنيق يمكن تخصيص ألوانه بسهولة وبضغطة زر</p>
+            <a href="#features" class="btn btn-primary">اكتشف المزيد</a>
+        </div>
+    </section>
+
+    <!-- المميزات -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">مميزات الموقع</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>ألوان متغيرة</h3>
+                    <p>غير الألوان بسهولة حسب ذوقك</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>تصميم متجاوب</h3>
+                    <p>يعمل على جميع الأجهزة والشاشات</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>أداء سريع</h3>
+                    <p>شيفرة نظيفة وأداء ممتاز</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الشكاوي -->
+    <section class="complaints" id="complaints">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">تقديم شكوى</h2>
+            <div class="complaint-form">
+                <form id="complaintForm" class="form">
+                    <div class="form-group">
+                        <label for="name">الاسم (اختياري)</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">اليوزر روب</label>
+                        <input type="text" id="name" name="user" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="name">يوزر تيك للتواصل معك</label>
+                        <input type="text" id="name" name="user">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">موضوع الشكوى</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">اختر الموضوع</option>
+                            <option value="مشكلة تقنية">مشكلة تقنية</option>
+                            <option value="اقتراح">اقتراح</option>
+                            <option value="شكوى خدمة">شكوى خدمة</option>
+                            <option value="استفسار">استفسار</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">تفاصيل الشكوى</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="اكتب تفاصيل شكواك هنا..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <span id="submitText">إرسال الشكوى</span>
+                        <div id="loadingSpinner" style="display: none;">⏳ جاري الإرسال...</div>
+                    </button>
+                    
+                    <div id="formMessage" style="margin-top: 1rem; text-align: center;"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- منتقي الألوان -->
+    <div class="color-picker">
+        <div class="color-option" style="background: #3498db;" onclick="setThemeColor('#3498db')"></div>
+        <div class="color-option" style="background: #e74c3c;" onclick="setThemeColor('#e74c3c')"></div>
+        <div class="color-option" style="background: #2ecc71;" onclick="setThemeColor('#2ecc71')"></div>
+        <div class="color-option" style="background: #9b59b6;" onclick="setThemeColor('#9b59b6')"></div>
+        <div class="color-option" style="background: #f39c12;" onclick="setThemeColor('#f39c12')"></div>
+        <input type="color" id="customColor" onchange="setThemeColor(this.value)" style="width: 30px; height: 30px; border: none; border-radius: 50%; cursor: pointer;">
+    </div>
+
+    <script>
+        // إعدادات بوت التلقرام - غير هذه البيانات
+        const TELEGRAM_BOT_TOKEN = '8517101428:AAFHj3327X4UNvq-svG8XHsXP-PxDA2xghw';
+        const TELEGRAM_CHAT_ID = '6449213736';
+
+        // دالة تغيير لون الثيم
+        function setThemeColor(color) {
+            document.documentElement.style.setProperty('--primary-color', color);
+            
+            // توليد ألوان متناسقة تلقائياً
+            const secondaryColor = lightenColor(color, 20);
+            const accentColor = darkenColor(color, 10);
+            
+            document.documentElement.style.setProperty('--secondary-color', secondaryColor);
+            document.documentElement.style.setProperty('--accent-color', accentColor);
+            
+            // حفظ اللون المختار
+            localStorage.setItem('themeColor', color);
+        }
+
+        // دالة تفتيح اللون
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (
+                0x1000000 +
+                (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)
+            ).toString(16).slice(1);
+        }
+
+        // دالة تغميق اللون
+        function darkenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) - amt;
+            const G = (num >> 8 & 0x00FF) - amt;
+            const B = (num & 0x0000FF) - amt;
+            return "#" + (
+                0x1000000 +
+                (R > 0 ? R : 0) * 0x10000 +
+                (G > 0 ? G : 0) * 0x100 +
+                (B > 0 ? B : 0)
+            ).toString(16).slice(1);
+        }
+
+        // دالة إرسال الشكوى للتلقرام
+        async function sendComplaintToTelegram(formData) {
+            const message = `
+🆕 *شكوى جديدة* 🆕
+
+*الاسم:* ${formData.name}
+*البريد:* ${formData.email}
+*الجوال:* ${formData.phone || 'غير محدد'}
+*الموضوع:* ${formData.subject}
+
+*الرسالة:*
+${formData.message}
+
+*التاريخ:* ${new Date().toLocaleString('ar-SA')}
+            `.trim();
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                const result = await response.json();
+                return result.ok;
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+
+        // معالجة إرسال الفورم
+        document.getElementById('complaintForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const submitText = document.getElementById('submitText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const messageDiv = document.getElementById('formMessage');
+            
+            // جمع بيانات الفورم
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+            
+            // عرض حالة التحميل
+            submitText.style.display = 'none';
+            loadingSpinner.style.display = 'block';
+            submitBtn.disabled = true;
+            
+            try {
+                // إرسال البيانات للتلقرام
+                const success = await sendComplaintToTelegram(formData);
+                
+                if (success) {
+                    messageDiv.innerHTML = `
+                        <div class="form-success">
+                            ✅ تم إرسال شكواك بنجاح! سنرد عليك في أقرب وقت.
+                        </div>
+                    `;
+                    form.reset();
+                } else {
+                    throw new Error('فشل في الإرسال');
+                }
+            } catch (error) {
+                messageDiv.innerHTML = `
+                    <div class="form-error">
+                        ❌ حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى.
+                    </div>
+                `;
+            } finally {
+                // إعادة زر الإرسال للحالة الطبيعية
+                submitText.style.display = 'block';
+                loadingSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+                
+                // إخفاء الرسالة بعد 5 ثواني
+                setTimeout(() => {
+                    messageDiv.innerHTML = '';
+                }, 5000);
+            }
+        });
+
+        // تحميل اللون المحفوظ عند فتح الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedColor = localStorage.getItem('themeColor');
+            if (savedColor) {
+                setThemeColor(savedColor);
+                document.getElementById('customColor').value = savedColor;
+            }
+            
+            // إضافة تأثيرات تفاعلية للبطاقات
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // تأثيرات التمرير السلس
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // تحقق من صحة الفورم في الوقت الحقيقي
+            document.querySelectorAll('#complaintForm input, #complaintForm textarea, #complaintForm select').forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.checkValidity()) {
+                        this.style.borderColor = 'var(--secondary-color)';
+                    } else {
+                        this.style.borderColor = 'var(--accent-color)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
